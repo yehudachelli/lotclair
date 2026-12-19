@@ -1,0 +1,48 @@
+
+/* Price negotiation: the segments mark feasible pack prices, not a trend. */
+.plan-actions,.neg-heading,.neg-ranges,.range-bounds{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.plan-actions{justify-content:flex-end}
+.plan-actions button{padding:8px 11px;min-height:36px;font-size:.855rem}
+button.offer-link{background:#ebf6e3;color:#185442;border-color:#c6dbbf}
+button.offer-link:hover{background:#d6efc8}
+.neg,.neg-grid,.neg-try,.neg-grid>*{min-width:0}
+.neg-grid{display:grid;grid-template-columns:1.18fr 1fr .98fr;gap:12px}
+.neg-grid select{width:100%;text-overflow:ellipsis}
+.neg-answer{background:var(--pine);color:white;padding:18px 20px 12px;border-radius:14px}
+.neg-heading,.range-bounds{justify-content:space-between}
+.neg-heading span,.neg-delta,.range-bounds{font-size:.84rem;color:#d2e6dc}
+.neg-heading strong{display:block;font-size:clamp(1.65rem,4vw,2.04rem);letter-spacing:-.04em;line-height:1.2;margin-top:4px}
+.neg-delta b{display:block;color:var(--accent);font-size:1.02rem;margin-top:6px}
+.range-ruler{height:9px;background:#567671;position:relative;margin:17px 0 6px;border-radius:7px;overflow:hidden}
+.range-ruler i{display:block;position:absolute;top:0;bottom:0;min-width:1px;background:var(--accent)}
+.range-bounds{font-size:.75rem}
+.neg-ranges{margin-top:12px}
+.neg-ranges button{font-size:.84rem;background:#eff6ec;min-height:32px;padding:6px 10px;color:var(--action)}
+.neg-ranges button:hover{background:#daeecf}
+.neg-note{margin-top:9px;color:var(--warn)}
+.neg-try{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;padding:13px 0;border-block:1px solid var(--line)}
+.neg-try strong{font-size:1.17rem}
+.neg-try #target-check{font-size:.9rem}
+.neg summary{cursor:pointer;font-size:.9rem;font-weight:600;color:var(--action)}
+.neg details p{margin-top:7px}
+.neg-foot{flex-wrap:wrap;gap:12px}
+.neg input[aria-invalid=true]{border-color:var(--red)}
+@media(max-width:760px){.plan-actions{justify-content:flex-start}.tablebox>.space{align-items:start;flex-wrap:wrap;gap:9px}.neg-grid{grid-template-columns:1fr 1fr}.neg-grid label:first-child{grid-column:1/-1}.neg-try{gap:12px}.neg input,.neg select{font-size:1rem}.neg-try .field{min-width:0}}
+@media(max-width:450px){.neg-grid{grid-template-columns:1fr;gap:9px}.neg-grid label.field{display:grid;grid-template-columns:42% 1fr;align-items:center;font-size:.84rem}.neg-heading{gap:10px}.neg-delta{font-size:.8rem}.neg-delta b{font-size:.92rem}.neg-answer{padding:14px}.neg-try{grid-template-columns:46% 1fr}.neg-try .field,.neg-try #target-check{font-size:.82rem}.neg-foot .btn{width:100%}.plan-actions{gap:6px}.plan-actions button{font-size:.8rem;padding:7px 8px}}
+
+.cent-case{display:grid;gap:15px;margin-top:8px}
+.cent-picks,.cent-totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cent-case .cent-choice{display:grid;justify-items:start;text-align:left;gap:4px;min-width:0;padding:13px 16px;background:var(--paper);border:2px solid var(--line);color:var(--pine)}
+.cent-choice span,.cent-totals span{font-size:.84rem}
+.cent-choice strong{font-size:1.05rem}
+.cent-choice:hover,.cent-choice:focus-visible,.cent-case .cent-choice[aria-pressed=true]{border-color:var(--action);background:var(--mint)}
+#cent-answer:empty{display:none}
+.cent-result{padding:16px 18px;border-radius:14px;background:var(--pine);color:#fff}
+.cent-result strong{font-size:1.2rem;color:var(--accent)}
+.cent-result p{font-size:.94rem;margin-top:7px}
+.cent-totals>div{display:grid;align-content:start;gap:4px;padding:13px 0 0;min-width:0}
+.cent-totals strong{font-size:1.25rem}
+.cent-totals span{color:var(--muted)}
+.cent-open{min-height:40px;background:var(--mint);color:var(--action);font-size:.9rem;white-space:normal}
+.cent-open:hover{background:var(--accent)}
+@media(max-width:480px){.cent-case{font-size:.92rem;gap:10px}.cent-case .cent-choice{padding:9px}.cent-choice strong,.cent-result p,.cent-open{font-size:.87rem}.cent-picks,.cent-totals{gap:7px}.cent-result{padding:12px}.cent-result strong,.cent-totals strong{font-size:1rem}.cent-open{padding:5px}.cent-totals>div{padding-top:8px}}

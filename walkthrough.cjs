@@ -1,0 +1,35 @@
+'use strict';
+const assert=require('node:assert/strict');
+const E=require('./engine.js'),T=require('./targets.js'),sample=require('./demo.js');
+for(const lang of ['fr','en']){
+ const x=sample(lang), base=E.solve(x), best=base.best;
+ assert.deepEqual([best.total,best.freight,base.single.total,best.k],[242515,4800,271125,2]);
+ assert.deepEqual(best.orders.map(o=>[o.j,o.goods+o.fee]),[[1,90730],[2,151785]]);
+ assert.equal(base.single.total-best.total,28610);
+ assert.deepEqual([best.items[0].ordered,best.items[0].extra,best.items[0].count],[75000,8000,3]);
+ const forced=structuredClone(x);
+ forced.lines[0].quotes=forced.lines[0].quotes.map((item,j)=>j===0?item:null);
+ const rice=E.solve(forced).best;
+ assert.equal(rice.total-best.total,17070);
+ assert.equal(rice.items[0].cents-best.items[0].cents,4250);
+ const target=T.prepare(x,3,1);
+ assert.equal(target.count,25);
+ assert.deepEqual(target.ranges(2000),[[1,1105]]);
+ assert.equal(target.at(1106).saving,1990);
+ assert.equal(target.at(1105).saving,2015);
+ assert.equal(target.at(1105).total,240500);
+ const t=T.prepare(x,2,0);
+ assert.deepEqual(t.ranges(2000),[[1,35],[125,204]]);
+ const repriced=p=>{const basket=structuredClone(x);basket.lines[2].quotes[0][1]=p;return E.solve(basket).best};
+ const high=repriced(125), low=repriced(124);
+ assert.deepEqual([high.total,low.total,low.total-high.total,high.freight,low.freight],[239170,242018,2848,12000,12000]);
+ assert.equal(high.orders.find(o=>o.j===0).goods,45005);
+ assert.equal(high.orders.find(o=>o.j===0).goods-high.items[2].count,44988);
+ assert.equal(x.vendors[0].min,45000);
+ assert.deepEqual([high.items[1].j,low.items[1].j,high.items[6].j,low.items[6].j],[1,0,0,1]);
+ assert.equal(t.at(125).saving,3345);assert.equal(t.at(124).saving,497);
+ assert.equal(E.solve({...x,days:2}).best.total-best.total,23075);
+ assert.equal(E.solve({...x,days:0}).best,null);
+ assert.deepEqual(x,sample(lang));
+}
+console.log('PASS | the 14 demo scenes reconcile to the FR and EN fixtures, including the one-cent threshold');
